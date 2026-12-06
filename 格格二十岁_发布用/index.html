@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>格格 · 二十岁生日快乐</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:linear-gradient(160deg,#fff5f5 0%,#ffe3ee 50%,#ffd3e6 100%);
+    color:#5b3838;
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+  }
+  .particles { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .particle { position:absolute; bottom:-50px; animation:floatUp linear infinite; }
+  .particle.circle { border-radius:50%; background:rgba(255,255,255,.7); }
+  @keyframes floatUp {
+    0% { transform:translateY(0) scale(1); opacity:0; }
+    10% { opacity:.9; }
+    85% { opacity:.5; }
+    100% { transform:translateY(-115vh) scale(.55) rotate(20deg); opacity:0; }
+  }
+  .stage { position:relative; z-index:1; height:100%; display:flex; align-items:center; justify-content:center; }
+  .page {
+    position:absolute; width:100%; padding:0 8vw; text-align:center;
+    opacity:0; transform:translateY(34px); pointer-events:none;
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .page.active { opacity:1; transform:translateY(0); pointer-events:auto; }
+  .big { font-size:clamp(2.6rem,10vw,4.6rem); font-weight:700; letter-spacing:.14em; }
+  .sub { font-size:clamp(1.15rem,4.6vw,1.7rem); margin-top:.7em; line-height:1.6; }
+  .cake { display:inline-block; animation:beat 1.4s ease-in-out infinite; }
+  @keyframes beat { 0%,100%{transform:scale(1);} 50%{transform:scale(1.18);} }
+  .line { font-size:clamp(1.3rem,5.2vw,2rem); line-height:2; margin:.45em 0; font-weight:500; }
+  .emoji { display:inline-block; animation:beat 1.4s ease-in-out infinite; }
+  .page.letter {
+    text-align:left;
+    max-height:84vh;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    background:rgba(255,255,255,.55);
+    border-radius:18px;
+    padding:1.7em 6vw;
+    box-shadow:0 8px 26px rgba(244,143,177,.2);
+  }
+  .page.letter p {
+    font-size:clamp(1.02rem,4.4vw,1.22rem);
+    line-height:1.95;
+    margin:.75em 0;
+    color:#6b4444;
+    text-align:justify;
+  }
+  .page.letter .salute { font-weight:700; text-align:left; margin-top:0; }
+  .page.letter .sign { text-align:right; color:#9a6a6a; margin-top:1.6em; }
+  .page.letter .date { text-align:right; color:#9a6a6a; margin-top:.2em; }
+  @media (min-width:640px){ .page.letter { max-width:560px; } }
+  .pickup .label { font-size:1.15rem; letter-spacing:.2em; color:#a06b6b; margin-bottom:1.1rem; }
+  .code-box {
+    display:inline-block;
+    max-width:100%;
+    padding:.45em 1em;
+    font-size:clamp(1.15rem,5.2vw,1.9rem);
+    letter-spacing:.06em;
+    font-weight:700;
+    color:#7a3b3b;
+    background:#fff;
+    border:2px dashed #f3a6b8;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(244,143,177,.28);
+    word-break:break-all;
+    user-select:text;
+    -webkit-user-select:text;
+  }
+  .tip { margin-top:1.3rem; font-size:.95rem; color:#b08383; line-height:1.7; }
+  .bye { margin-top:1.6rem; font-size:1.05rem; color:#9a6a6a; }
+  .hint {
+    position:fixed; bottom:7vh; left:50%; transform:translateX(-50%);
+    font-size:.9rem; color:#c08a8a; z-index:2; letter-spacing:.25em;
+    animation:blink 1.6s ease-in-out infinite; transition:opacity .5s;
+  }
+  @keyframes blink { 0%,100%{opacity:.35;} 50%{opacity:1;} }
+  .music-btn {
+    position: fixed; top: 14px; right: 14px; z-index: 3;
+    width: 46px; height: 46px; border-radius: 50%;
+    border: none; background: rgba(255,255,255,.9);
+    font-size: 21px; cursor: pointer; line-height: 1;
+    box-shadow: 0 4px 14px rgba(0,0,0,.1);
+  }
+</style>
+</head>
+<body>
+  <!-- 背景音乐：换歌就把下面 src 改成你的音乐文件路径 -->
+  <audio id="bgm" src="music/1.mp3" loop preload="auto"></audio>
+  <button id="musicBtn" class="music-btn" title="音乐开关">🔇</button>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="stage" id="stage">
+
+    <section class="page active">
+      <div class="big">格格</div>
+      <div class="sub">二十岁，生日快乐 <span class="cake">🎂</span></div>
+    </section>
+
+    <section class="page">
+      <div class="line">愿你想要的，</div>
+      <div class="line">都慢慢有。</div>
+    </section>
+
+    <section class="page">
+      <div class="line">想吃的都能吃到，</div>
+      <div class="line">想去的地方都能去成，</div>
+      <div class="line">想做的事情都能做到。</div>
+    </section>
+
+    <section class="page letter">
+      <p class="salute">格格：</p>
+      <p>见字如面。</p>
+      <p>算起来，这已经是我认识你以来，给你过的第三个生日了。</p>
+      <p>三年了，想起光遇里那句"今天跑图了吗"。那时候哪知道，一发车就停不下来，一路聊成了现在这样。连生日都能撞在"十九"上，一个农历、一个阳历。我们从来不缺缘分与巧合。</p>
+      <p>第一次知道你名字的时候，就想起了还珠格格，从此"格格"长、"格格"短。不过现在，这称呼倒是不怎么出场了。</p>
+      <p>en—二十岁了。你还是老样子，爱睡觉、爱忘事，出门前总要怀疑自己是不是忘了点什么。只是以前那个时不时发牢骚、来找我帮忙的你，如今也成了身经百战的大人了。</p>
+      <p>往后的日子，大概也还是这样子 好吃的蛋糕、没头没尾的笑话，听歌、发疯，一样不落。再往后，我毕业了，日子会各忙各的。但我相信，只要一句话，我们就还是现在这样。若哪天想吃什么、想看什么、想找个人说说话，也要想到我啊。</p>
+      <p>这三年里，谢谢你肯接住我那些碎碎念，也谢谢你的每一条消息。</p>
+      <p>二十岁，愿你想要的，都慢慢有；往后的每一天，都自在、顺心、平安，想吃的美食都能吃到，想去的地方都能去成，想做的事情都能做到！</p>
+      <p>生日快乐，格格。</p>
+      <p class="sign">——你的朋友：童</p>
+      <p class="date">2026年12月7日</p>
+    </section>
+
+    <section class="page">
+      <div class="line">给你的礼物，</div>
+      <div class="line">已经悄悄出发啦 <span class="emoji">🎁</span></div>
+    </section>
+
+    <section class="page pickup">
+      <div class="label">去把它取回来吧</div>
+      <!-- ========== ★ 物流运单号 ★ ========== -->
+      <div class="code-box" id="pickupCode">JD0272714598570</div>
+      <div class="tip">↑ 这是物流运单号</div>
+      <div class="bye">生日快乐，格格。</div>
+    </section>
+
+  </div>
+
+  <div class="hint" id="hint">点击屏幕 · 继续</div>
+
+<script>
+  (function () {
+    // 漂浮粒子
+    var p = document.getElementById('particles');
+    var kinds = ['circle','circle','circle','star','star','gift'];
+    for (var i = 0; i < 26; i++) {
+      var s = document.createElement('span');
+      var k = kinds[i % kinds.length];
+      if (k === 'circle') {
+        s.className = 'particle circle';
+        var size = 4 + Math.random() * 9;
+        s.style.width = s.style.height = size + 'px';
+        s.style.background = ['rgba(255,255,255,.75)','rgba(255,214,231,.7)','rgba(255,224,190,.7)'][i % 3];
+      } else {
+        s.className = 'particle';
+        s.textContent = (k === 'star') ? '✨' : '🎈';
+        s.style.fontSize = (14 + Math.random() * 14) + 'px';
+      }
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.animationDuration = (9 + Math.random() * 9) + 's';
+      s.style.animationDelay = (Math.random() * 12) + 's';
+      p.appendChild(s);
+    }
+
+    // 背景音乐（浏览器拦截自动播放，所以在第一次点击时开始）
+    var bgm = document.getElementById('bgm');
+    var musicBtn = document.getElementById('musicBtn');
+    var musicOn = false;
+    function startMusic() {
+      var pr = bgm.play();
+      if (pr && pr.then) {
+        pr.then(function () { musicOn = true; musicBtn.textContent = '🎵'; })
+          .catch(function () {});
+      } else {
+        musicOn = true; musicBtn.textContent = '🎵';
+      }
+    }
+    function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      if (musicOn) { bgm.pause(); musicOn = false; musicBtn.textContent = '🔇'; }
+      else { startMusic(); }
+    }
+    musicBtn.addEventListener('click', toggleMusic);
+
+    // 点击翻页
+    var pages = document.querySelectorAll('.page');
+    var idx = 0;
+    var hint = document.getElementById('hint');
+    function next() {
+      if (!musicOn) startMusic();  // 首次点击时借用户手势开始播放音乐
+      if (idx >= pages.length - 1) return;
+      pages[idx].classList.remove('active');
+      idx++;
+      pages[idx].classList.add('active');
+      if (idx === pages.length - 1) hint.style.opacity = '0';
+    }
+    document.body.addEventListener('click', next);
+  })();
+</script>
+</body>
+</html>
